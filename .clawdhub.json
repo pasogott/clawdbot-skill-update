@@ -1,0 +1,107 @@
+{
+  "name": "clawdbot-update",
+  "displayName": "Clawdbot Update & Backup",
+  "version": "1.0.0",
+  "type": "skill",
+  "category": "system-maintenance",
+  "description": "Comprehensive backup, update, and restore workflow with dynamic workspace detection",
+  "longDescription": "A complete update workflow for Clawdbot installations with automatic workspace detection, multi-agent support, dry-run preview, and safe rollback capabilities. Backs up configuration, sessions, credentials, and all agent workspaces dynamically from your config.",
+  "author": {
+    "name": "Pascal Schott",
+    "github": "pasogott",
+    "url": "https://github.com/pasogott"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pasogott/clawdbot-skill-update"
+  },
+  "homepage": "https://clawdhub.com/skills/clawdbot-update",
+  "license": "MIT",
+  "keywords": [
+    "backup",
+    "restore",
+    "update",
+    "multi-agent",
+    "workspace",
+    "git",
+    "maintenance",
+    "rollback"
+  ],
+  "features": [
+    "Dynamic workspace detection from config",
+    "Multi-agent support (unlimited agents)",
+    "Dry run preview (no changes)",
+    "Full backup & restore",
+    "Git integration (track versions)",
+    "Pre/post validation checks",
+    "Safe rollback capability"
+  ],
+  "requirements": {
+    "clawdbot": ">=2026.1.7",
+    "bash": ">=4.0",
+    "jq": ">=1.6",
+    "tar": "*",
+    "git": "*"
+  },
+  "installation": {
+    "type": "directory",
+    "target": "~/.skills/clawdbot-update"
+  },
+  "entrypoints": {
+    "dryrun": {
+      "script": "backup-clawdbot-dryrun.sh",
+      "description": "Preview what would be backed up (no changes)"
+    },
+    "backup": {
+      "script": "backup-clawdbot-full.sh",
+      "description": "Create full backup with dynamic workspace detection"
+    },
+    "restore": {
+      "script": "restore-clawdbot.sh",
+      "description": "Restore from backup directory"
+    },
+    "validate": {
+      "script": "validate-setup.sh",
+      "description": "Validate Clawdbot setup (pre/post update)"
+    },
+    "check": {
+      "script": "check-upstream.sh",
+      "description": "Check for available updates from GitHub"
+    }
+  },
+  "documentation": {
+    "readme": "README.md",
+    "skill": "SKILL.md",
+    "checklist": "UPDATE_CHECKLIST.md",
+    "quickRef": "QUICK_REFERENCE.md"
+  },
+  "backupIncludes": [
+    "Configuration (~/.clawdbot/clawdbot.json)",
+    "Sessions state",
+    "Agent states (multi-agent)",
+    "Credentials & auth tokens",
+    "Cron jobs",
+    "Sandbox states",
+    "All agent workspaces (dynamic)",
+    "Git repository state"
+  ],
+  "breakingChanges": {
+    "v2026.1.8": {
+      "dmLockdown": "DMs default to pairing policy",
+      "groups": "Groups are now allowlists",
+      "sandbox": "Default scope is 'agent'",
+      "timestamps": "UTC format in envelopes"
+    }
+  },
+  "tags": [
+    "system",
+    "backup",
+    "update",
+    "maintenance",
+    "multi-agent",
+    "workspace",
+    "git",
+    "restore",
+    "rollback"
+  ]
+}
