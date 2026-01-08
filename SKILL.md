@@ -1,3 +1,10 @@
+---
+name: clawdbot-skill-update
+description: Comprehensive backup, update, and restore workflow with dynamic workspace detection
+homepage: https://github.com/pasogott/clawdbot-skill-update
+metadata: {"clawdbot":{"emoji":"💾","requires":{"bins":["bash","jq","tar","git"]},"tags":["backup","restore","update","multi-agent"]}}
+---
+
 # Clawdbot Update Skill
 
 Comprehensive backup, update, and restore workflow for Clawdbot installations.
