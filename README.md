@@ -8,16 +8,16 @@ Complete **modular** backup, update, and restore workflow for Clawdbot installat
 
 ```bash
 # 0. Dry run (see what would be backed up)
-~/.skills/clawdbot-update/backup-clawdbot-dryrun.sh
+~/.skills/clawdbot-skill-update/backup-clawdbot-dryrun.sh
 
 # 1. Create backup
-~/.skills/clawdbot-update/backup-clawdbot-full.sh
+~/.skills/clawdbot-skill-update/backup-clawdbot-full.sh
 
 # 2. Follow checklist
-cat ~/.skills/clawdbot-update/UPDATE_CHECKLIST.md
+cat ~/.skills/clawdbot-skill-update/UPDATE_CHECKLIST.md
 
 # 3. Restore if needed
-~/.skills/clawdbot-update/restore-clawdbot.sh <backup-dir>
+~/.skills/clawdbot-skill-update/restore-clawdbot.sh <backup-dir>
 ```
 
 ## Files
@@ -128,24 +128,31 @@ open http://localhost:3001/logs
 
 ## Installation
 
-### Via ClawdHub
+### Via ClawdHub (Recommended)
 
 ```bash
 # Install from ClawdHub
-clawdbot skills install clawdbot-update
+clawdhub install clawdbot-skill-update
 
-# Or clone from npm
-npm install -g @clawdbot/clawdbot-update
+# Make scripts executable (required after ClawdHub install)
+chmod +x ~/.skills/clawdbot-skill-update/*.sh
 ```
 
-### Manual Installation
+### Via Git
 
 ```bash
 # Clone to your skills directory
-git clone https://github.com/clawdbot/skills-clawdbot-update.git ~/.skills/clawdbot-update
+git clone https://github.com/pasogott/clawdbot-skill-update.git ~/.skills/clawdbot-skill-update
 
 # Make scripts executable
-chmod +x ~/.skills/clawdbot-update/*.sh
+chmod +x ~/.skills/clawdbot-skill-update/*.sh
+```
+
+### Quick Test
+
+```bash
+# Test with dry run
+~/.skills/clawdbot-skill-update/backup-clawdbot-dryrun.sh
 ```
 
 ## Support
